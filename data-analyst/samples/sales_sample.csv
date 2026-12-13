@@ -1,0 +1,13 @@
+date,region,product,units,unit_price,discount_pct
+2025-01-05,North,Widget A,120,9.50,0
+2025-01-12,South,Widget B,85,14.00,5
+2025-01-18,East,Widget A,200,9.50,10
+2025-01-22,West,Widget C,45,22.00,0
+2025-02-01,North,Widget B,,14.00,0
+2025-02-08,South,Widget A,150,9.50,5
+2025-02-14,East,Widget C,60,22.00,15
+2025-02-20,West,Widget B,95,14.00,0
+2025-03-03,North,Widget A,180,9.50,5
+2025-03-10,South,Widget C,70,22.00,0
+2025-03-15,East,Widget B,110,14.00,10
+2025-03-22,West,Widget A,130,9.50,0
