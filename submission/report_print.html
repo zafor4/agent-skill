@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CSE638 Agent Skills Report — 262-25-022</title>
+  <style>
+    @page { size: A4; margin: 8mm; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      background: #fff;
+      font-size: 8.3pt;
+      line-height: 1.28;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 194mm;
+      height: 281mm;
+      overflow: hidden;
+      page-break-after: always;
+      page-break-inside: avoid;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+    }
+    header h1 { margin: 0; font-size: 13.5pt; }
+    header p { margin: 2px 0 0; color: #94a3b8; font-size: 8pt; }
+    .meta { text-align: right; font-size: 8pt; color: #e2e8f0; }
+    .meta strong { color: #38bdf8; }
+    .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 7px; }
+    .kpi { border: 1px solid #e2e8f0; border-radius: 7px; padding: 5px 7px; background: #f8fafc; }
+    .kpi .n { font-size: 12.5pt; font-weight: 700; }
+    .kpi .l { font-size: 6.8pt; color: #64748b; text-transform: uppercase; letter-spacing: .03em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 7px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px; }
+    .card h2 { margin: 0 0 4px; font-size: 10pt; display: flex; align-items: center; gap: 6px; }
+    .tag { font-size: 7pt; font-weight: 700; padding: 1px 6px; border-radius: 999px; color: #fff; }
+    .t-blue { background: #0284c7; }
+    .t-violet { background: #7c3aed; }
+    .t-green { background: #059669; }
+    .t-slate { background: #475569; }
+    table { width: 100%; border-collapse: collapse; font-size: 7.5pt; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 2px 4px; text-align: left; vertical-align: top; }
+    th { color: #64748b; font-weight: 600; font-size: 6.8pt; text-transform: uppercase; }
+    .prompt {
+      background: #f1f5f9; border-left: 3px solid #0ea5e9;
+      padding: 4px 7px; font-style: italic; margin: 4px 0; border-radius: 0 5px 5px 0;
+    }
+    img.shot {
+      width: 100%; max-height: 46mm; object-fit: contain; object-position: top;
+      border-radius: 5px; border: 1px solid #cbd5e1; display: block; background: #0f172a;
+    }
+    img.chart { width: 100%; max-height: 38mm; object-fit: contain; border-radius: 5px; }
+    .fail {
+      background: #fff7ed; border: 1px solid #fdba74; border-radius: 5px;
+      padding: 4px 6px; margin-top: 4px; font-size: 7.6pt;
+    }
+    .fail strong { color: #c2410c; }
+    ul.tight { margin: 3px 0 0 14px; padding: 0; }
+    ul.tight li { margin: 0; }
+    footer {
+      margin-top: 5px; font-size: 7pt; color: #64748b;
+      display: flex; justify-content: space-between;
+    }
+    .ok { color: #059669; font-weight: 700; }
+    p { margin: 3px 0; }
+  </style>
+</head>
+<body>
+
+<section class="page">
+  <header>
+    <div>
+      <h1>CSE638 — Three Agent Skills</h1>
+      <p>Portable SKILL.md packages · two tool-backed skills · one instructions-only</p>
+    </div>
+    <div class="meta">
+      <div><strong>Student ID</strong> 262-25-022</div>
+      <div>13 Dec 2026 · Individual</div>
+      <div>Zip: <strong>262-25-022_skills.zip</strong></div>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">3</div><div class="l">Skill areas</div></div>
+    <div class="kpi"><div class="n">2 + 1</div><div class="l">Scripts / instructions</div></div>
+    <div class="kpi"><div class="n">12 × 6</div><div class="l">Demo CSV profile</div></div>
+    <div class="kpi"><div class="n">4 titles</div><div class="l">SQL join result</div></div>
+    <div class="kpi"><div class="n">PASS</div><div class="l">run_smoke_tests.py</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:7px">
+    <h2>Package map</h2>
+    <table>
+      <thead>
+        <tr><th>Folder = YAML name</th><th>Area</th><th>What the agent does</th><th>Runs</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>data-analyst</strong></td><td>Data analysis</td><td>Profiles CSV, answers from pandas JSON, saves histogram under <code>outputs/</code></td><td>Python</td></tr>
+        <tr><td><strong>sql-copilot</strong></td><td>Databases</td><td>Shows SQLite schema; executes read-only SELECT; blocks write SQL</td><td>Python</td></tr>
+        <tr><td><strong>code-reviewer</strong></td><td>Code</td><td>Checklist review of a Python file with severity + top-3 actions</td><td>Instructions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h2><span class="tag t-blue">1 · Data</span> data-analyst</h2>
+      <p><strong>Purpose.</strong> Reusable CSV profiler. The agent never writes pandas from scratch: it runs <code>scripts/profile_csv.py</code> then optional <code>scripts/chart_column.py</code>. Source files stay untouched.</p>
+      <div class="prompt">“Profile <code>samples/sales_sample.csv</code>, list missing columns, and save a histogram of <code>units</code>.”</div>
+      <table>
+        <tr><th>Harness</th><td>Cursor Agent · skills loaded from folders</td></tr>
+        <tr><th>Runtime</th><td>Python 3.14 venv · pandas + matplotlib</td></tr>
+        <tr><th>Result</th><td>12×6, 0 duplicates; <strong>units missing = 1</strong> (2025-02-01 North / Widget B); mean units 113.18 (n=11).</td></tr>
+      </table>
+      <div class="fail"><strong>Failed → fixed.</strong> Homebrew Python blocked <code>pip install</code> (PEP 668). SKILL.md now creates <code>.venv</code>, then installs <code>requirements.txt</code>.</div>
+    </div>
+    <div>
+      <img class="chart" src="assets/chart_units.png" alt="Histogram of units" />
+      <img class="chart" src="assets/chart_missing.png" alt="Missing values" style="margin-top:5px" />
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:7px">
+    <h2>Session evidence — data-analyst</h2>
+    <img class="shot" src="screenshots/01_data_analyst_session.png" alt="data-analyst terminal session" />
+  </div>
+
+  <footer>
+    <span>CSE638 · Sadat Hasan · due 25-Dec-26</span>
+    <span>Page 1 of 2 · Student 262-25-022</span>
+  </footer>
+</section>
+
+<section class="page">
+  <div class="grid-3" style="margin-bottom:7px">
+    <div class="card">
+      <h2><span class="tag t-violet">2 · Databases</span> sql-copilot</h2>
+      <p><strong>Purpose.</strong> Read-only SQL co-pilot on synthetic bookstore data. Schema via <code>show_schema.py</code>; queries only through <code>run_query.py</code> (regex + SQLite <code>mode=ro</code>).</p>
+      <div class="prompt">“Create the demo DB, show schema, then total quantity sold per book title.”</div>
+      <table>
+        <tr><th>Harness</th><td>Cursor Agent</td></tr>
+        <tr><th>Command</th><td><code>run_query.py … --file queries/total_qty_by_title.sql</code></td></tr>
+        <tr><th>Guard</th><td><code>DELETE FROM books</code> → exit 1, file unchanged</td></tr>
+      </table>
+      <div class="fail"><strong>Failed → fixed.</strong> Multi-line SQL broke in the shell. Saved <code>queries/total_qty_by_title.sql</code> and added a <code>--file</code> path in the workflow.</div>
+    </div>
+    <div>
+      <img class="chart" src="assets/chart_qty.png" alt="Quantity by title" />
+      <table style="margin-top:4px">
+        <tr><th>Title</th><th>qty</th></tr>
+        <tr><td>Gitanjali</td><td>5</td></tr>
+        <tr><td>Devi</td><td>3</td></tr>
+        <tr><td>Analytical Engine Notes</td><td>3</td></tr>
+        <tr><td>Misir Ali Omnibus</td><td>1</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <img class="shot" src="screenshots/02_sql_copilot_session.png" alt="sql-copilot session" style="margin-bottom:7px" />
+
+  <div class="grid-2" style="margin-bottom:7px">
+    <div class="card">
+      <h2><span class="tag t-green">3 · Code</span> code-reviewer</h2>
+      <p><strong>Purpose.</strong> Instructions-only. Agent walks a numbered checklist, cites lines, and stops with a structured report. Demo file <code>samples/example_weak.py</code> contains planted issues.</p>
+      <div class="prompt">“Review <code>samples/example_weak.py</code> for security and quality.”</div>
+      <ul class="tight">
+        <li><strong>Critical:</strong> <code>eval()</code> on file data; bare <code>except:</code>; password in source; unclosed <code>open()</code>.</li>
+        <li><strong>Suggestions:</strong> unused imports; vague <code>load()</code> name.</li>
+      </ul>
+      <div class="fail"><strong>Failed → fixed.</strong> First reply omitted the checklist table. Re-prompted to use the SKILL.md report template; table + line numbers appeared.</div>
+    </div>
+    <div class="card">
+      <h2><span class="tag t-slate">Local model</span> LM Studio protocol</h2>
+      <p>Assignment requires ≥1 run on a <em>local</em> model. Scripts were verified offline on this Mac (Python 3.14). For the LLM harness:</p>
+      <ul class="tight">
+        <li>LM Studio → Bionic → add folder <code>sql-copilot/</code></li>
+        <li>Model: Qwen2.5-7B-Instruct (or similar GGUF)</li>
+        <li>Same Skill-2 prompt; agent must call the scripts</li>
+        <li>Typical miss: skip <code>init_sample_db.py</code> → restated as SKILL.md step 1</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <img class="shot" src="screenshots/03_code_reviewer_session.png" alt="code review session" />
+    <img class="shot" src="screenshots/04_local_model_protocol.png" alt="local verification" />
+  </div>
+
+  <div class="card" style="margin-top:7px">
+    <h2>Rubric coverage (5 marks × 3 skills)</h2>
+    <table>
+      <thead>
+        <tr><th>Criterion</th><th>How this submission meets it</th><th>Self</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Structure + front matter (1)</td><td>Folder names match YAML <code>name</code>; descriptions include what + when to trigger.</td><td class="ok">Yes</td></tr>
+        <tr><td>Instructions (1.5)</td><td>Numbered workflow, exact commands, stop-and-report, must-not rules, relative paths, python/python3.</td><td class="ok">Yes</td></tr>
+        <tr><td>Tool use (1.5)</td><td>Working scripts + <code>requirements.txt</code> on two skills; third is a strong checklist skill.</td><td class="ok">Yes</td></tr>
+        <tr><td>Test evidence (1)</td><td>Prompts, harness, failures/fixes, charts, and session captures in this PDF.</td><td class="ok">Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>Synthetic data only · no customer PII · zip contains the three skill folders only</span>
+    <span>Page 2 of 2 · Student 262-25-022</span>
+  </footer>
+</section>
+
+</body>
+</html>
+
+

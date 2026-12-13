@@ -1,15 +1,21 @@
-Upload to course portal (two files only)
-==========================================
+Group submission (262-25-022 + 262-25-018)
+============================================
 
-1. 262-25-022_skills.zip
-2. 262-25-022_report.pdf
+Preferred (one upload for the group):
 
-Both files are in this folder: submission/
+  1. 262-25-022_262-25-018_skills.zip
+  2. 262-25-022_262-25-018_report.pdf
 
-Optional proof images: submission/screenshots/
+Both list both student IDs on the cover.
 
-Before upload (recommended):
-- Add your group members to 262-25-022_report.pdf (page 1) if not individual.
-- If your instructor requires a real LM Studio window screenshot, replace
-  screenshots/07_lm_studio_local_model.png and rebuild PDF:
-    .venv/bin/python submission/build_package.py
+If the course portal requires each student ID in the filename, use the
+matching pair (same contents):
+
+  262-25-022_skills.zip  +  262-25-022_report.pdf
+  262-25-018_skills.zip  +  262-25-018_report.pdf
+
+Folder: assignment/submission/
+
+Regenerate PDF after edits:
+
+  bash submission/print_report.sh

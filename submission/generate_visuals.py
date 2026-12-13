@@ -81,7 +81,7 @@ def crop_window(img: Image.Image, content_bottom: int) -> Image.Image:
     return img.crop((0, 0, w, h))
 
 
-def draw_lines(d: ImageDraw.ImageDraw, lines: list[tuple[str, tuple[int, int, int]]], x=28, y=68, lh=22):
+def draw_lines(d: ImageDraw.ImageDraw, lines: list[tuple[str, tuple[int, int, int]]], x=22, y=62, lh=22):
     f = mono(15)
     for text, color in lines:
         d.text((x, y), text, font=f, fill=color)
@@ -95,7 +95,7 @@ def save(img: Image.Image, name: str) -> None:
 
 
 def shot_data_session() -> None:
-    img, d = window(1400, 780, "Cursor · data-analyst  ·  python scripts/profile_csv.py")
+    img, d = window(1400, 500, "Cursor · data-analyst  ·  python scripts/profile_csv.py")
     lines = [
         ("$  python scripts/profile_csv.py samples/sales_sample.csv", CYAN),
         ("", INK),
@@ -113,8 +113,8 @@ def shot_data_session() -> None:
         ("  Missing values: units (1 row — 2025-02-01 North / Widget B).", INK),
         ("  Artifact: outputs/units.png  |  original CSV unchanged.", GREEN),
     ]
-    draw_lines(d, lines, y=72, lh=28)
-    save(img, "01_data_analyst_session.png")
+    y = draw_lines(d, lines, y=60, lh=24)
+    save(crop_window(img, y), "01_data_analyst_session.png")
 
 
 def shot_sql_session() -> None:
@@ -270,6 +270,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
 
 
 

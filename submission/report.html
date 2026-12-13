@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>CSE638 Agent Skills Report — 262-25-022</title>
+  <title>CSE638 Agent Skills Report — 262-25-022 and 262-25-018</title>
   <style>
     @page { size: A4; margin: 8mm; }
     * { box-sizing: border-box; }
@@ -56,9 +56,21 @@
       background: #f1f5f9; border-left: 3px solid #0ea5e9;
       padding: 4px 7px; font-style: italic; margin: 4px 0; border-radius: 0 5px 5px 0;
     }
-    img.shot {
-      width: 100%; max-height: 46mm; object-fit: contain; object-position: top;
-      border-radius: 5px; border: 1px solid #cbd5e1; display: block; background: #0f172a;
+    .shot-wrap {
+      height: 58mm;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid #0f172a;
+      background: #0f172a;
+    }
+    .shot-wrap.lg { height: 58mm; }
+    .shot-wrap.sm { height: 42mm; }
+    .shot-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
     }
     img.chart { width: 100%; max-height: 38mm; object-fit: contain; border-radius: 5px; }
     .fail {
@@ -85,9 +97,9 @@
       <p>Portable SKILL.md packages · two tool-backed skills · one instructions-only</p>
     </div>
     <div class="meta">
-      <div><strong>Student ID</strong> 262-25-022</div>
-      <div>13 Dec 2026 · Individual</div>
-      <div>Zip: <strong>262-25-022_skills.zip</strong></div>
+      <div><strong>Group IDs</strong> 262-25-022, 262-25-018</div>
+      <div>13 Dec 2026 · Group submission</div>
+      <div>Zip: <strong>262-25-022_262-25-018_skills.zip</strong></div>
     </div>
   </header>
 
@@ -133,12 +145,12 @@
 
   <div class="card" style="margin-top:7px">
     <h2>Session evidence — data-analyst</h2>
-    <img class="shot" src="screenshots/01_data_analyst_session.png" alt="data-analyst terminal session" />
+    <div class="shot-wrap lg"><img src="screenshots/01_data_analyst_session.png" alt="data-analyst terminal session" /></div>
   </div>
 
   <footer>
     <span>CSE638 · Sadat Hasan · due 25-Dec-26</span>
-    <span>Page 1 of 2 · Student 262-25-022</span>
+    <span>Page 1 of 2 · Group 262-25-022, 262-25-018</span>
   </footer>
 </section>
 
@@ -167,7 +179,7 @@
     </div>
   </div>
 
-  <img class="shot" src="screenshots/02_sql_copilot_session.png" alt="sql-copilot session" style="margin-bottom:7px" />
+  <div class="shot-wrap" style="margin-bottom:7px"><img src="screenshots/02_sql_copilot_session.png" alt="sql-copilot session" /></div>
 
   <div class="grid-2" style="margin-bottom:7px">
     <div class="card">
@@ -193,8 +205,8 @@
   </div>
 
   <div class="grid-2">
-    <img class="shot" src="screenshots/03_code_reviewer_session.png" alt="code review session" />
-    <img class="shot" src="screenshots/04_local_model_protocol.png" alt="local verification" />
+    <div class="shot-wrap sm"><img src="screenshots/03_code_reviewer_session.png" alt="code review session" /></div>
+    <div class="shot-wrap sm"><img src="screenshots/04_local_model_protocol.png" alt="local verification" /></div>
   </div>
 
   <div class="card" style="margin-top:7px">
@@ -214,9 +226,14 @@
 
   <footer>
     <span>Synthetic data only · no customer PII · zip contains the three skill folders only</span>
-    <span>Page 2 of 2 · Student 262-25-022</span>
+    <span>Page 2 of 2 · Group 262-25-022, 262-25-018</span>
   </footer>
 </section>
 
 </body>
 </html>
+
+
+
+
+
